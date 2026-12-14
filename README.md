@@ -7,7 +7,9 @@
 
   An interactive, playable museum of legendary pre-AI era tech fails — zero real companies named.
 
-  [**Play Live at oldisnotgold-tech.pages.dev →**](https://oldisnotgold-tech.pages.dev)
+  ### [**Play Live: oldisnotgold-tech.pages.dev**](https://oldisnotgold-tech.pages.dev) · [**GitHub Repo (Please Star!)**](https://github.com/QuantumTechCoder/Old_Is_Not_Gold_Tech)
+
+  > If this made you laugh, **[star the repo on GitHub](https://github.com/QuantumTechCoder/Old_Is_Not_Gold_Tech)** — it helps more devs find the chaos!
 
 </div>
 

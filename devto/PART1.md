@@ -6,6 +6,9 @@ tags: showdev, webdev, javascript, react
 cover_image: https://raw.githubusercontent.com/QuantumTechCoder/Old_Is_Not_Gold_Tech/main/devto/assets/cover.jpg
 ---
 
+> **Play Live:** **[https://oldisnotgold-tech.pages.dev](https://oldisnotgold-tech.pages.dev)**
+> **Source Code:** **[https://github.com/QuantumTechCoder/Old_Is_Not_Gold_Tech](https://github.com/QuantumTechCoder/Old_Is_Not_Gold_Tech)** — **If you enjoy this, please star the repo on GitHub!**
+
 Everyone talks about AI hallucinations in 2026.
 
 Let's not forget the golden era *before* AI—when deterministic, hand-crafted backend code still managed to produce bugs so absurd they felt like a personal attack.
