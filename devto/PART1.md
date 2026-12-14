@@ -1,8 +1,8 @@
 ---
-title: "I Built a Playable Museum of Pre-AI Tech Fails (And Made React, Next.js, and Vue Share One Brain)"
+title: "Show DEV: I Built a Playable Museum of Pre-AI Tech Fails (React + Next.js + Vue)"
 published: false
 description: "Before AI hallucinated, software just broke in ways that felt personal. Play 4 iconic pre-AI bugs live at oldisnotgold-tech.pages.dev."
-tags: webdev, javascript, react, vue
+tags: showdev, webdev, javascript, react
 cover_image: ./assets/cover.jpg
 ---
 

@@ -3,22 +3,16 @@ import { ref } from 'vue';
 import { getCreds } from '@oing/shared-creds';
 import SimShell from '../components/SimShell.vue';
 
-const FIRST_NAMES = [
-  'Marcus', 'Elena', 'Liam', 'Nora', 'Julian', 'Clara',
-  'Owen', 'Maya', 'Lucas', 'Hannah', 'Caleb', 'Sophia',
-];
-const LAST_NAMES = [
-  'Vance', 'Mercer', 'Bennett', 'Brooks', 'Foster', 'Hayes',
-  'Keller', 'Reed', 'Sutton', 'Wallace', 'Parker', 'Ellis',
-];
+const FIRST_NAMES = ['Marcus', 'Elena', 'Julian', 'Clara', 'Owen', 'Nadia', 'Devon', 'Tessa'];
+const LAST_NAMES = ['Vance', 'Brooks', 'Mercer', 'Hayes', 'Sterling', 'Reid', 'Bennett', 'Parker'];
 
-function pickRandomIdentity() {
+function randomTwoWordName(): { full: string; first: string; email: string; initials: string } {
   const first = FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)];
   const last = LAST_NAMES[Math.floor(Math.random() * LAST_NAMES.length)];
   return {
-    first,
-    last,
     full: `${first} ${last}`,
+    first,
+    email: `${first.toLowerCase()}.${last.toLowerCase()}@oldmail.lol`,
     initials: `${first[0]}${last[0]}`,
   };
 }
@@ -26,7 +20,7 @@ function pickRandomIdentity() {
 const usernameInput = ref('');
 const passwordInput = ref('');
 const statusMsg = ref('');
-const loggedInUser = ref<ReturnType<typeof pickRandomIdentity> | null>(null);
+const loggedInUser = ref<{ full: string; first: string; email: string; initials: string } | null>(null);
 
 function handleSignIn() {
   const creds = getCreds();
@@ -44,7 +38,13 @@ function handleSignIn() {
   }
 
   statusMsg.value = '';
-  loggedInUser.value = pickRandomIdentity();
+  loggedInUser.value = randomTwoWordName();
+}
+
+function fillFromCreds() {
+  const creds = getCreds();
+  usernameInput.value = creds.username;
+  passwordInput.value = creds.password;
 }
 
 function reset() {
@@ -72,6 +72,9 @@ function reset() {
             <div v-if="statusMsg" class="fv-warn">{{ statusMsg }}</div>
 
             <button class="fv-login-btn" type="submit">Log In</button>
+            <button class="fv-creds-btn" type="button" @click="fillFromCreds">
+              Autofill Saved Creds
+            </button>
           </form>
         </div>
       </div>

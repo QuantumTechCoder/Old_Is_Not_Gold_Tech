@@ -1,20 +1,21 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import { getCreds } from '@oing/shared-creds';
 import SimShell from '../components/SimShell.vue';
 
-const FIRST_NAMES = [
-  'marcus', 'elena', 'liam', 'nora', 'julian', 'clara',
-  'owen', 'maya', 'lucas', 'hannah', 'caleb', 'sophia',
+const FIRST_WORDS = [
+  'marcus', 'elena', 'julian', 'clara', 'owen', 'nadia',
+  'devon', 'tessa', 'felix', 'iris', 'lucas', 'mira',
 ];
-const LAST_NAMES = [
-  'vance', 'mercer', 'bennett', 'brooks', 'foster', 'hayes',
-  'keller', 'reed', 'sutton', 'wallace', 'parker', 'ellis',
+const SECOND_WORDS = [
+  'vance', 'brooks', 'mercer', 'hayes', 'sterling', 'reid',
+  'frost', 'walker', 'bennett', 'quinn', 'cole', 'parker',
 ];
 
-function randomTwoWordName(): string {
-  const first = FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)];
-  const last = LAST_NAMES[Math.floor(Math.random() * LAST_NAMES.length)];
-  return `${first}_${last}`;
+function randomTwoWordUsername(): string {
+  const w1 = FIRST_WORDS[Math.floor(Math.random() * FIRST_WORDS.length)];
+  const w2 = SECOND_WORDS[Math.floor(Math.random() * SECOND_WORDS.length)];
+  return `${w1}_${w2}`;
 }
 
 const username = ref('');
@@ -22,11 +23,20 @@ const password = ref('');
 const errorMsg = ref('');
 
 function handleSubmit() {
-  if (!username.value.trim() || !password.value) {
+  const creds = getCreds();
+  const u = username.value.trim();
+
+  if (!u || !password.value) {
     errorMsg.value = 'Please enter both a username and a password.';
     return;
   }
-  const victim = randomTwoWordName();
+
+  if (u !== creds.username) {
+    errorMsg.value = 'Unknown account identity. Use your username from "Creds" in the top bar.';
+    return;
+  }
+
+  const victim = randomTwoWordUsername();
   errorMsg.value = `THIS PASSWORD IS ALREADY USED BY THE USER WITH USERNAME "${victim}"`;
 }
 
