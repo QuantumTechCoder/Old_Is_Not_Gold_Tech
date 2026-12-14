@@ -1,0 +1,19 @@
+{
+  "name": "old-is-not-gold-tech",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playable museum of pre-AI tech fails — oldisnotgold-tech.pages.dev",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:shared": "npm --workspace=@oing/shared-creds run build",
+    "build:landing": "npm --workspace=@oing/landing run build",
+    "build:gallery": "npm --workspace=@oing/gallery run build",
+    "build:sims": "npm --workspace=@oing/sims run build",
+    "build": "npm run build:shared && npm run build:landing && npm run build:gallery && npm run build:sims && node scripts/build-pages.mjs",
+    "test": "npm --workspace=@oing/shared-creds test",
+    "preview": "npx serve dist -l 4173"
+  }
+}
