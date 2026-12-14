@@ -1,7 +1,7 @@
 ---
 title: "Show DEV: I Built a Playable Museum of Pre-AI Tech Fails (React + Next.js + Vue)"
 published: false
-description: "Before AI hallucinated, software just broke in ways that felt personal. Play 4 iconic pre-AI bugs live at oldisnotgold-tech.pages.dev."
+description: "Before AI hallucinated, software just broke in ways that felt personal. Play 4 iconic pre-AI bugs yourself at oldisnotgold-tech.pages.dev."
 tags: showdev, webdev, javascript, react
 cover_image: ./assets/cover.jpg
 ---
@@ -14,50 +14,16 @@ I built **[Old Is Not Gold Tech](https://oldisnotgold-tech.pages.dev)**, a playa
 
 ![Old Is Not Gold Tech Landing Page](./assets/landing.png)
 
-## 4 Classic Disasters You Can Play Right Now
+## 4 Exhibits Waiting Inside (No Spoilers)
 
-In **Wave 1**, you can step into four authentic-looking web apps until the exact moment everything goes sideways:
+In **Wave 1**, you step into four normal-looking web apps. Everything feels clean and familiar—right up until you click submit:
 
-### 1. BloxForge — The Shared Password Leak
-You try to create a brand-new account. You type a username, pick a password, and hit **Sign Up**.
+1. **BloxForge** — A classic game-platform sign-up page. Pick a password and see what the database accidentally confesses to you.
+2. **PinBoardr** — A sleek 3-step onboarding wizard that asks for your age... and reacts in a way no human could have predicted.
+3. **FaceVault** — Grab your saved **Creds** from the navbar, log in with your own password, and find out whose account you actually just opened.
+4. **Vaultly** — Just set a strong password. How hard could it be? (Spoiler: the rules aren't done with you yet.)
 
-The server responds:
-> `THIS PASSWORD IS ALREADY USED BY THE USER WITH USERNAME "albert"`
-
-Congratulations—by trying to register, you just discovered Albert's password.
-
-![BloxForge Password Leak](./assets/sim-password-leak.png)
-
-### 2. PinBoardr — The Miswired Age Check
-A clean onboarding modal asks one simple question: *"Enter your age:"*
-
-You type `25` and click **Continue**.
-
-> `Sorry, email already taken by another user!`
-
-Somewhere in 2015, a copy-pasted error handler decided your age was someone else's email address.
-
-![PinBoardr Age Check Fail](./assets/sim-age-email.png)
-
-### 3. FaceVault — Identity Roulette
-This one is a **Sign-In Only** exhibit. You grab your auto-generated fake credentials from the **Creds** button in the top bar, paste them in, and hit **Log In**.
-
-Your password is correct! And suddenly you are staring at **Albert Henderson's** private feed, messages, and HR notifications.
-
-![FaceVault Identity Roulette](./assets/sim-identity-roulette.png)
-
-### 4. Vaultly — Sisyphean Password Rules
-You just want to set a password.
-- *"Need at least 1 uppercase letter."*
-- *"Needs at least 3 numbers."*
-- *"Needs at least 8 characters."*
-- *"Should be rememberable, so it should be less than 16 characters."*
-
-Every time you fix one rule, a new contradictory rule appears—until attempt #20 locks you out for a full month.
-
-![Vaultly Sisyphean Password Rules](./assets/sim-sisyphean.png)
-
----
+![Chaos Gallery](./assets/gallery.png)
 
 ## How React, Next.js, and Vue Share One Origin
 
@@ -75,8 +41,8 @@ It also includes **OldMail**, a built-in Gmail-style inbox modal ready for upcom
 
 ---
 
-## Try It Yourself
+## Try Breaking Them Yourself
 
 Jump into the chaos at **[oldisnotgold-tech.pages.dev](https://oldisnotgold-tech.pages.dev)** or check out the source on **[GitHub](https://github.com/QuantumTechCoder/Old_Is_Not_Gold_Tech)**.
 
-Wave 2 (featuring Catch-22 OTP loops, plaintext password emails, impossible unsubscribes, and Y2K phone sliders) is up next in **Part 2**.
+Wave 2 (4 new disasters) drops in **Part 2**—let me know in the comments which pre-AI bug made you lose your mind the most!
