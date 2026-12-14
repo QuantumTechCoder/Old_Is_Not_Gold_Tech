@@ -27,6 +27,21 @@ copyDir(path.join(root, 'apps', 'landing', 'dist'), distDir);
 copyDir(path.join(root, 'apps', 'gallery', 'out'), path.join(distDir, 'gallery'));
 copyDir(path.join(root, 'apps', 'sims', 'dist'), path.join(distDir, 'sim'));
 
+// Pre-render static entrypoints for each simulation route so Cloudflare Pages
+// serves the Vue app directly without falling back to root /index.html.
+const simIndex = path.join(distDir, 'sim', 'index.html');
+const simRoutes = [
+  'password-leak',
+  'age-email-fail',
+  'identity-roulette',
+  'sisyphean-password',
+];
+for (const slug of simRoutes) {
+  const routeDir = path.join(distDir, 'sim', slug);
+  fs.mkdirSync(routeDir, { recursive: true });
+  fs.copyFileSync(simIndex, path.join(routeDir, 'index.html'));
+}
+
 fs.writeFileSync(path.join(distDir, '_redirects'), '/sim/* /sim/index.html 200\n', 'utf8');
 
 console.log('✓ Assembled unified Cloudflare Pages static bundle in dist/');
