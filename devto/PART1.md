@@ -1,9 +1,9 @@
 ---
-title: "Show DEV: I Built a Playable Museum of Pre-AI Tech Fails (React + Next.js + Vue)"
+title: "Show DEV: Before AI Hallucinated, Software Just Broke Like This"
 published: false
-description: "Before AI hallucinated, software just broke in ways that felt personal. Play 4 iconic pre-AI bugs yourself at oldisnotgold-tech.pages.dev."
+description: "An interactive museum of pre-AI tech fails you can actually play at oldisnotgold-tech.pages.dev."
 tags: showdev, webdev, javascript, react
-cover_image: ./assets/cover.jpg
+cover_image: https://raw.githubusercontent.com/QuantumTechCoder/Old_Is_Not_Gold_Tech/main/devto/assets/cover.jpg
 ---
 
 Everyone talks about AI hallucinations in 2026.
@@ -12,7 +12,7 @@ Let's not forget the golden era *before* AI—when deterministic, hand-crafted b
 
 I built **[Old Is Not Gold Tech](https://oldisnotgold-tech.pages.dev)**, a playable museum where you can experience those infamous pre-AI software disasters firsthand—with fictionalized parody brands so no real company gets roasted.
 
-![Old Is Not Gold Tech Landing Page](./assets/landing.png)
+![Old Is Not Gold Tech Landing Page](https://raw.githubusercontent.com/QuantumTechCoder/Old_Is_Not_Gold_Tech/main/devto/assets/landing.png)
 
 ## 4 Exhibits Waiting Inside (No Spoilers)
 
@@ -23,7 +23,7 @@ In **Wave 1**, you step into four normal-looking web apps. Everything feels clea
 3. **FaceVault** — Grab your saved **Creds** from the navbar, log in with your own password, and find out whose account you actually just opened.
 4. **Vaultly** — Just set a strong password. How hard could it be? (Spoiler: the rules aren't done with you yet.)
 
-![Chaos Gallery](./assets/gallery.png)
+![Chaos Gallery](https://raw.githubusercontent.com/QuantumTechCoder/Old_Is_Not_Gold_Tech/main/devto/assets/gallery.png)
 
 ## How React, Next.js, and Vue Share One Origin
 
@@ -37,7 +37,7 @@ The glue between them is a tiny zero-dependency Shadow DOM Web Component (`<chao
 
 It also includes **OldMail**, a built-in Gmail-style inbox modal ready for upcoming Wave 2 exhibits that send live OTPs and plaintext password reminders.
 
-![OldMail Inbox](./assets/oldmail-inbox.png)
+![OldMail Inbox](https://raw.githubusercontent.com/QuantumTechCoder/Old_Is_Not_Gold_Tech/main/devto/assets/oldmail-inbox.png)
 
 ---
 
