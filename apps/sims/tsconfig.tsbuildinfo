@@ -1,0 +1,1 @@
+{"root":["./src/main.ts","./src/router.ts","./src/app.vue","./src/components/simshell.vue","./src/views/ageemailfailsim.vue","./src/views/identityroulettesim.vue","./src/views/passwordleaksim.vue","./src/views/sisypheanpasswordsim.vue"],"version":"5.9.3"}
