@@ -2,19 +2,31 @@
 import { ref } from 'vue';
 import SimShell from '../components/SimShell.vue';
 
+const FIRST_NAMES = [
+  'marcus', 'elena', 'liam', 'nora', 'julian', 'clara',
+  'owen', 'maya', 'lucas', 'hannah', 'caleb', 'sophia',
+];
+const LAST_NAMES = [
+  'vance', 'mercer', 'bennett', 'brooks', 'foster', 'hayes',
+  'keller', 'reed', 'sutton', 'wallace', 'parker', 'ellis',
+];
+
+function randomTwoWordName(): string {
+  const first = FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)];
+  const last = LAST_NAMES[Math.floor(Math.random() * LAST_NAMES.length)];
+  return `${first}_${last}`;
+}
+
 const username = ref('');
 const password = ref('');
 const errorMsg = ref('');
-const leakedUsers = ['albert', 'sarah_99', 'pixel_wizard', 'kevin_dev'];
-const attempt = ref(0);
 
 function handleSubmit() {
   if (!username.value.trim() || !password.value) {
     errorMsg.value = 'Please enter both a username and a password.';
     return;
   }
-  const victim = leakedUsers[attempt.value % leakedUsers.length];
-  attempt.value += 1;
+  const victim = randomTwoWordName();
   errorMsg.value = `THIS PASSWORD IS ALREADY USED BY THE USER WITH USERNAME "${victim}"`;
 }
 
@@ -22,7 +34,6 @@ function reset() {
   username.value = '';
   password.value = '';
   errorMsg.value = '';
-  attempt.value = 0;
 }
 </script>
 

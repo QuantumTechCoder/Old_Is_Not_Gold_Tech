@@ -3,10 +3,30 @@ import { ref } from 'vue';
 import { getCreds } from '@oing/shared-creds';
 import SimShell from '../components/SimShell.vue';
 
+const FIRST_NAMES = [
+  'Marcus', 'Elena', 'Liam', 'Nora', 'Julian', 'Clara',
+  'Owen', 'Maya', 'Lucas', 'Hannah', 'Caleb', 'Sophia',
+];
+const LAST_NAMES = [
+  'Vance', 'Mercer', 'Bennett', 'Brooks', 'Foster', 'Hayes',
+  'Keller', 'Reed', 'Sutton', 'Wallace', 'Parker', 'Ellis',
+];
+
+function pickRandomIdentity() {
+  const first = FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)];
+  const last = LAST_NAMES[Math.floor(Math.random() * LAST_NAMES.length)];
+  return {
+    first,
+    last,
+    full: `${first} ${last}`,
+    initials: `${first[0]}${last[0]}`,
+  };
+}
+
 const usernameInput = ref('');
 const passwordInput = ref('');
 const statusMsg = ref('');
-const loggedInAsAlbert = ref(false);
+const loggedInUser = ref<ReturnType<typeof pickRandomIdentity> | null>(null);
 
 function handleSignIn() {
   const creds = getCreds();
@@ -24,26 +44,20 @@ function handleSignIn() {
   }
 
   statusMsg.value = '';
-  loggedInAsAlbert.value = true;
-}
-
-function fillFromCreds() {
-  const creds = getCreds();
-  usernameInput.value = creds.username;
-  passwordInput.value = creds.password;
+  loggedInUser.value = pickRandomIdentity();
 }
 
 function reset() {
   usernameInput.value = '';
   passwordInput.value = '';
   statusMsg.value = '';
-  loggedInAsAlbert.value = false;
+  loggedInUser.value = null;
 }
 </script>
 
 <template>
   <SimShell app-name="FaceVault" era="Circa 2014" @reset="reset">
-    <div v-if="!loggedInAsAlbert" class="fv-login-page">
+    <div v-if="!loggedInUser" class="fv-login-page">
       <div class="fv-login-wrap">
         <div class="fv-intro">
           <div class="fv-wordmark">facevault</div>
@@ -58,9 +72,6 @@ function reset() {
             <div v-if="statusMsg" class="fv-warn">{{ statusMsg }}</div>
 
             <button class="fv-login-btn" type="submit">Log In</button>
-            <button class="fv-creds-btn" type="button" @click="fillFromCreds">
-              Autofill Saved Creds
-            </button>
           </form>
         </div>
       </div>
@@ -73,7 +84,7 @@ function reset() {
           <input class="fv-search" type="text" readonly value="Search FaceVault" />
         </div>
         <div class="fv-top-right">
-          <span class="fv-user-pill">Albert Henderson</span>
+          <span class="fv-user-pill">{{ loggedInUser.full }}</span>
           <button class="fv-logout-btn" type="button" @click="reset">Log Out</button>
         </div>
       </div>
@@ -89,14 +100,14 @@ function reset() {
 
         <section class="fv-feed">
           <div class="fv-welcome-banner">
-            <strong>Password is correct!</strong> Welcome Albert!
+            <strong>Password is correct!</strong> Welcome {{ loggedInUser.first }}!
           </div>
 
           <div class="fv-post">
             <div class="fv-post-head">
-              <div class="fv-avatar">AH</div>
+              <div class="fv-avatar">{{ loggedInUser.initials }}</div>
               <div>
-                <strong>Albert Henderson</strong>
+                <strong>{{ loggedInUser.full }}</strong>
                 <div class="fv-time">Yesterday at 4:12 PM · Only Me</div>
               </div>
             </div>
@@ -111,7 +122,7 @@ function reset() {
                 <div class="fv-time">Direct Message · 2 hrs ago</div>
               </div>
             </div>
-            <p>Hi Albert, your Q4 compensation &amp; tax summary PDF has been uploaded to your private vault.</p>
+            <p>Hi {{ loggedInUser.first }}, your Q4 compensation &amp; tax summary PDF has been uploaded to your private vault.</p>
           </div>
         </section>
 
