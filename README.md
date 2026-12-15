@@ -23,23 +23,37 @@ Remember when signing up for a website meant accidentally discovering someone el
 
 ![Landing Page](devto/assets/landing.png)
 
-## Wave 1 Exhibits (Playable Now)
+## All 8 Exhibits (Playable Now)
 
+### Wave 1
 | Exhibit | Parody App | The Chaos |
 | :--- | :--- | :--- |
-| **The Shared Password Leak** | **BloxForge** | Create a new account. If someone else picked your password, the server helpfully tells you their exact username. |
+| **The Shared Password Leak** | **BloxForge** | Sign up with your Creds username and pick a password—if someone else picked it, the server leaks their username. |
 | **The Miswired Age Check** | **PinBoardr** | A sleek onboarding wizard asks for your age. Enter `25` and get told your email is already taken by another user. |
-| **Identity Roulette Login** | **FaceVault** | Sign in with your own saved credentials. The password is valid—welcome, Albert! |
+| **Identity Roulette Login** | **FaceVault** | Sign in with your own saved Creds. The password is valid—welcome to someone else's account! |
 | **Sisyphean Password Rules** | **Vaultly** | Endless contradictory password rules that shift after every click until attempt #20 locks you out for a month. |
 
+### Wave 2 (New!)
+| Exhibit | Parody App | The Chaos |
+| :--- | :--- | :--- |
+| **The Catch-22 OTP Loop** | **SecureAuth99** | Sign in with Creds, grab your 6-digit OTP from OldMail, enter the exact code—and get bounced back to login forever. |
+| **Plaintext Password Reminder** | **ChirpBox** | Forgot your password? Receive your actual unencrypted password in OldMail with a polite note not to share it. |
+| **The Impossible Unsubscribe** | **MailChomp** | Click Unsubscribe, sign in with Creds, get told your account doesn't exist, and create one—subscribing you to 4 new lists. |
+| **Y2K Year & Phone Slider Hell** | **RetroBook** | Enter a 2-digit birth year (`00` becomes `1900`, making you 126 years old) and drag a 10-digit range slider for your phone number. |
+
 <p align="center">
-  <img src="devto/assets/gallery.png" alt="Chaos Gallery" width="49%" />
-  <img src="devto/assets/sim-password-leak.png" alt="BloxForge Password Leak" width="49%" />
+  <img src="devto/assets/gallery.png" alt="Chaos Gallery (8 Exhibits)" width="49%" />
+  <img src="devto/assets/sim-catch22.png" alt="SecureAuth99 OTP Loop" width="49%" />
 </p>
 
 <p align="center">
-  <img src="devto/assets/sim-age-email.png" alt="PinBoardr Age Check Fail" width="49%" />
-  <img src="devto/assets/sim-identity-roulette.png" alt="FaceVault Identity Roulette" width="49%" />
+  <img src="devto/assets/sim-plaintext.png" alt="ChirpBox Plaintext Password Email" width="49%" />
+  <img src="devto/assets/sim-unsubscribe.png" alt="MailChomp Impossible Unsubscribe" width="49%" />
+</p>
+
+<p align="center">
+  <img src="devto/assets/sim-y2k.png" alt="RetroBook Y2K & Phone Slider" width="49%" />
+  <img src="devto/assets/sim-password-leak.png" alt="BloxForge Password Leak" width="49%" />
 </p>
 
 ## Persistent Creds & OldMail Inbox
