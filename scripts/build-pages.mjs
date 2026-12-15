@@ -35,6 +35,10 @@ const simRoutes = [
   'age-email-fail',
   'identity-roulette',
   'sisyphean-password',
+  'catch22-otp',
+  'plaintext-reminder',
+  'impossible-unsubscribe',
+  'y2k-phone-slider',
 ];
 for (const slug of simRoutes) {
   const routeDir = path.join(distDir, 'sim', slug);

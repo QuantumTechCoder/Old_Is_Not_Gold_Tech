@@ -32,7 +32,7 @@ export default function App() {
             <span>OldIsNotGold.tech</span>
           </a>
           <nav className="nav-pills">
-            <span className="pill">4 Playable Fails</span>
+            <span className="pill">8 Playable Fails</span>
             <a
               className="pill"
               href="https://github.com/QuantumTechCoder/Old_Is_Not_Gold_Tech"

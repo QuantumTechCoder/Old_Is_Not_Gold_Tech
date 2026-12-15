@@ -8,8 +8,8 @@ interface ChaosCard {
   appName: string;
   era: string;
   icon: ReactNode;
-  category: 'Auth & Passwords' | 'Broken UX';
-  mode: 'Sign-Up Chaos' | 'Uses Creds';
+  category: 'Auth & Passwords' | 'Broken UX' | 'Email & 2FA';
+  mode: 'Sign-Up Chaos' | 'Uses Creds' | 'Sends Email OTP' | 'Sends Email';
   title: string;
   description: string;
 }
@@ -80,9 +80,75 @@ const SIMULATIONS: ChaosCard[] = [
     description:
       'Need 1 uppercase. Need 3 numbers. Need 8+ chars. Wait—must be under 16 chars to be rememberable. Try 20 times and get locked out for a month.',
   },
+  {
+    slug: 'catch22-otp',
+    appName: 'SecureAuth99',
+    era: 'Circa 2019',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+        <path d="M12 8v4" />
+        <path d="M12 16h.01" />
+      </svg>
+    ),
+    category: 'Email & 2FA',
+    mode: 'Sends Email OTP',
+    title: 'The Catch-22 OTP Loop',
+    description:
+      'Sign in with Creds, receive a 6-digit OTP in OldMail, enter the exact code—and get told your session expired so you must log in again.',
+  },
+  {
+    slug: 'plaintext-reminder',
+    appName: 'ChirpBox',
+    era: 'Circa 2011',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect width="20" height="16" x="2" y="4" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+      </svg>
+    ),
+    category: 'Email & 2FA',
+    mode: 'Sends Email',
+    title: 'Plaintext Password Reminder',
+    description:
+      'Forgot your password? Enter your Creds email and receive your actual unencrypted password in OldMail with a polite note not to share it.',
+  },
+  {
+    slug: 'impossible-unsubscribe',
+    appName: 'MailChomp',
+    era: 'Circa 2016',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" x2="12" y1="15" y2="3" />
+      </svg>
+    ),
+    category: 'Broken UX',
+    mode: 'Uses Creds',
+    title: 'The Impossible Unsubscribe',
+    description:
+      'Click Unsubscribe, sign in with Creds, get told your account does not exist, and create one to unsubscribe—subscribing you to 4 new lists.',
+  },
+  {
+    slug: 'y2k-phone-slider',
+    appName: 'RetroBook',
+    era: 'Circa 1999',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c084fc" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect width="18" height="18" x="3" y="4" rx="2" />
+        <path d="M16 2v4M8 2v4M3 10h18" />
+      </svg>
+    ),
+    category: 'Broken UX',
+    mode: 'Uses Creds',
+    title: 'Y2K Year & Phone Slider Hell',
+    description:
+      'Enter a 2-digit birth year (00 becomes 1900, making you 126 years old) and drag a 10-digit range slider to pick your phone number.',
+  },
 ];
 
-const CATEGORIES = ['All', 'Auth & Passwords', 'Broken UX'] as const;
+const CATEGORIES = ['All', 'Auth & Passwords', 'Broken UX', 'Email & 2FA'] as const;
 
 export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState<(typeof CATEGORIES)[number]>('All');
@@ -144,7 +210,7 @@ export default function GalleryPage() {
               </div>
               <span
                 className={`mode-pill ${
-                  sim.mode === 'Uses Creds' ? 'mode-creds' : 'mode-signup'
+                  sim.mode === 'Sign-Up Chaos' ? 'mode-signup' : 'mode-creds'
                 }`}
               >
                 {sim.mode}
@@ -159,9 +225,8 @@ export default function GalleryPage() {
 
       <div className="coming-soon">
         <span>
-          <strong>Wave 1 Live:</strong> 4 classic exhibits playable now. More
-          pre-AI disasters (OTP loops, plaintext password emails, Y2K sliders)
-          arriving in Part 2.
+          <strong>Wave 2 Live:</strong> All 8 classic pre-AI exhibits playable
+          now — including live OldMail OTP &amp; password reminder disasters.
         </span>
       </div>
     </div>
